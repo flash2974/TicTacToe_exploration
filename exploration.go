@@ -43,23 +43,30 @@ func exploration(grid utils.Grid) utils.Node {
 	return root
 }
 
-func play(turn int) {
+func play(human_turn bool) {
 	grid := utils.MakeGrid()
+	var winner string
 
 	for {
-		utils.ShowGrid(grid)
+		if human_turn {
+			utils.ShowGrid(grid)
+		}
 		status := utils.GameFinished(grid)
 
 		if status > 0 {
-			fmt.Printf("Le joueur %d a gagné !\n", status)
+			if status == 1 {
+				winner = "Le bot"
+			} else {
+				winner = "L'humain"
+			}
 			break
 		} else if status == 0 && utils.GridFull(grid) {
-			fmt.Println("Match nul !")
+			winner = "none"
 			break
 		}
 		
 
-		if turn == 1 {
+		if !human_turn {
 			root := exploration(grid)
 			best_move := utils.FindBestMove(root)
 			utils.SetElement(&grid, best_move[0], best_move[1], 1)
@@ -84,15 +91,21 @@ func play(turn int) {
 			utils.SetElement(&grid, row_col[0], row_col[1], 2)
 		}
 
-		turn = 3 - turn
+		human_turn = !human_turn
 	}
 
 	utils.ShowGrid(grid)
+	if winner == "none" {
+		fmt.Print("Match nul !")
+	} else {
+		fmt.Printf("%s a gagné !", winner)
+	}
 }
 
-// bot : joue les 1 (x)
+// bot : joue les 1 (croix X)
+// humain : joue les 0 (rond O)
 func main() {
-	play(1)
+	play(false)
 	// benchmark_ab()
 	// benchmark_normal()
 

@@ -2,6 +2,8 @@ package utils
 
 import (
 	"fmt"
+	"os"
+	"os/exec"
 	"strings"
 )
 
@@ -33,7 +35,11 @@ func MakeGrid() Grid {
 
 func ShowGrid(grid Grid) {
 	m := map[int]string{0: "₀", 1: "₁", 2: "₂", 3: "₃", 4: "₄", 5: "₅", 6: "₆", 7: "₇", 8: "₈", 9: "₉"}
+	cmd := exec.Command("clear")
+	cmd.Stdout = os.Stdout
+	cmd.Run()
 
+	fmt.Println(strings.Repeat("-------", Size))
 	for row := range Size {
 		// 1ère ligne de la rangée
 
