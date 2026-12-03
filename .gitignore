@@ -1,0 +1,7 @@
+# Binaries
+/TicTacToe_exploration
+*.exe
+
+# Editor
+.vscode/
+.idea/
